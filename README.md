@@ -4,15 +4,14 @@ Search the web and read public pages in [Pi](https://pi.dev).
 
 ## Install or try
 
-With Node.js 22.19+ and Pi installed, install Scoop from npm once the
-package is published. No build or API key required.
+With Node.js 22.19+ and Pi installed, install Scoop from npm. No build
+or API key required.
 
 ```sh
 pi install npm:@sassywares/pi-scoop
 ```
 
-To try Scoop before publication or test a local change, run `pi -e "$PWD"`
-from a Scoop checkout.
+To test a local change, run `pi -e "$PWD"` from a Scoop checkout.
 
 Use one copy only. The legacy Sassywares bundle already includes both tools.
 For an isolated trial without changing your Pi settings, see
