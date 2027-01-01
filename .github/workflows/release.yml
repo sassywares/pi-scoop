@@ -1,0 +1,12 @@
+# Read-only dry run. Publication and tag writes are deliberately disabled.
+name: Release Scoop
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  scoop:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: sassywares/pi-extensions/.github/workflows/release.yml@6ad401809932ac5d11a3bf4990080cfbc5f35621
