@@ -1,0 +1,28 @@
+{
+  "name": "@sassywares/pi-scoop",
+  "version": "0.1.0",
+  "description": "Search the web with Exa and read public pages in Pi.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sassywares",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sassywares/pi-scoop.git"
+  },
+  "keywords": ["pi-package", "pi-extension", "web-search", "web-fetch", "exa"],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test test/web.test.mjs",
+    "smoke": "node test/smoke.mjs"
+  },
+  "files": ["extensions/web-search.ts", "README.md", "LICENSE"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions/web-search.ts"]
+  }
+}

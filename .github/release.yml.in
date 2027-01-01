@@ -1,0 +1,13 @@
+# NOT ACTIVE. Substitute the reviewed public host commit, then review as
+# .github/workflows/release.yml. This first activation is a dry run.
+name: Release Scoop
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  scoop:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: sassywares/pi-extensions/.github/workflows/release.yml@PUBLIC_REVIEWED_HOST_COMMIT
