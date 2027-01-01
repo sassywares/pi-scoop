@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 
 const root = join(import.meta.dirname, '..');
 const home = mkdtempSync(join(tmpdir(), 'scoop-'));
@@ -25,10 +25,18 @@ function pi(...args) {
 }
 
 try {
-  run('npm', ['pack', '--offline', '--ignore-scripts', '--pack-destination', home], root);
-  const archives = readdirSync(home).filter(name => name.endsWith('.tgz'));
-  assert.equal(archives.length, 1);
-  const archive = join(home, archives[0]);
+  const supplied = process.argv[2];
+  let archive = supplied;
+  if (!supplied) {
+    run('npm', ['pack', '--offline', '--ignore-scripts', '--pack-destination', home], root);
+    const archives = readdirSync(home).filter(name => name.endsWith('.tgz'));
+    assert.equal(archives.length, 1);
+    archive = join(home, archives[0]);
+  }
+  const integrity = () => 'sha512-' + createHash('sha512').update(readFileSync(archive)).digest('base64');
+  const before = integrity();
+  if (supplied) assert.equal(before, process.env.SCOOP_INTEGRITY, 'wrong input archive');
+  console.log('Before smoke:', before);
   const files = run('tar', ['-tzf', archive]).trim().split('\n').sort();
   assert.deepEqual(files, [
     'package/LICENSE',
@@ -59,8 +67,11 @@ try {
   for (const name of ['web_search', 'web_fetch']) {
     assert.equal(tools.filter(tool => tool === name).length, 1, `Expected one ${name}`);
   }
-  const verified = join(root, archives[0]);
-  copyFileSync(archive, verified);
+  const after = integrity();
+  assert.equal(after, before, 'archive changed during smoke');
+  console.log('After smoke:', after);
+  const verified = supplied || join(root, basename(archive));
+  if (!supplied) copyFileSync(archive, verified);
   console.log(`${verified}: ${files.length} files, web_search × 1, web_fetch × 1`);
   console.log('SHA-256:', createHash('sha256').update(readFileSync(archive)).digest('hex'));
 } finally {

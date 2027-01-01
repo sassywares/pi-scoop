@@ -1,0 +1,35 @@
+# NOT ACTIVE. Install at .github/workflows/verify.yml with the same reviewed
+# public host SHA as the post-merge release caller. Keep verify required.
+name: Verify Scoop
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          repository: sassywares/pi-extensions
+          ref: PUBLIC_REVIEWED_HOST_COMMIT
+          path: host
+          sparse-checkout: /release/scoop.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Enforce the release bump against the exact PR base
+        run: python3 -I host/release/scoop.py pr
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: '24.14.0'
+          package-manager-cache: false
+      - run: bash test/verify.sh
+        working-directory: source
