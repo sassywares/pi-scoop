@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           repository: sassywares/pi-extensions
-          ref: 6ad401809932ac5d11a3bf4990080cfbc5f35621
+          ref: 6fe130d3d9399bbee4a41ed1ec5c66be7dd66b35
           path: host
           sparse-checkout: /release/scoop.py
           sparse-checkout-cone-mode: false
