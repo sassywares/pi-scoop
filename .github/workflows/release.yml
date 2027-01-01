@@ -9,4 +9,4 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: sassywares/pi-extensions/.github/workflows/release.yml@b88e4ebf221d23036a399f849bfb6c6661f826c0
+    uses: sassywares/pi-extensions/.github/workflows/release.yml@6ad401809932ac5d11a3bf4990080cfbc5f35621
