@@ -2,6 +2,8 @@
 
 Search the web and read public pages in [Pi](https://pi.dev).
 
+> CI-only fixture: this shipped-file change intentionally omits a version bump. Do not merge.
+
 ## Install or try
 
 **Pre-release:** `@sassywares/pi-scoop` isn't on npm yet. With Node.js 22.19+
