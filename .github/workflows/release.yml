@@ -11,4 +11,4 @@ jobs:
       contents: write
       pull-requests: read
       id-token: write
-    uses: sassywares/pi-extensions/.github/workflows/publish-scoop.yml@6fe130d3d9399bbee4a41ed1ec5c66be7dd66b35
+    uses: sassywares/pi-extensions/.github/workflows/publish-scoop.yml@f215cddf7169e2642025efcab99650c4af1b779b

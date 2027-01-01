@@ -1,6 +1,6 @@
 {
   "name": "@sassywares/pi-scoop",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Search the web with Exa and read public pages in Pi.",
   "type": "module",
   "license": "MIT",
