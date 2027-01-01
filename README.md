@@ -11,7 +11,9 @@ or API key required.
 pi install npm:@sassywares/pi-scoop
 ```
 
-To test a local change, run `pi -e "$PWD"` from a Scoop checkout.
+For a reproducible setup, pin an exact version by appending `@<version>` to
+the npm source. To test a local change, run `pi -e "$PWD"` from a Scoop
+checkout.
 
 Use one copy only. The legacy Sassywares bundle already includes both tools.
 For an isolated trial without changing your Pi settings, see
