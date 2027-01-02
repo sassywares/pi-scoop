@@ -43,7 +43,8 @@ With a trusted Pi executable and a POSIX shell, run from the checkout after
   set -eu
   scratch=$(mktemp -d)
   trap 'rm -rf "$scratch"' EXIT
-  tar -xzf sassywares-pi-scoop-0.1.0.tgz -C "$scratch"
+  version=$(node -p "require('./package.json').version")
+  tar -xzf "sassywares-pi-scoop-${version}.tgz" -C "$scratch"
   cd "$scratch"
   export HOME="$scratch" PI_CODING_AGENT_DIR="$scratch/agent"
   pi install ./package
